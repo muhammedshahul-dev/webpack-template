@@ -6,12 +6,21 @@ import css from "@eslint/css";
 import shell from "@eslint/shell";
 import { defineConfig } from "eslint/config";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
+
 export default defineConfig([
   {
     files: ["**/*.{js,mjs,cjs}"],
     plugins: { js },
     extends: ["js/recommended"],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["src/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
+    },
   },
   {
     files: ["**/*.json"],
